@@ -137,12 +137,26 @@ public class GameEngine {
     }
 
     public boolean buySeed(Crop.CropType cropType, int quantity) {
+        String seedName = cropType.getDisplayName() + "种子";
+        Inventory inventory = player.getInventory();
+        
+        boolean canAdd = inventory.hasItem(seedName, 1) || 
+                        (inventory.getUsedSlots() < inventory.getMaxSlots());
+        
+        if (!canAdd) {
+            return false;
+        }
+        
         int totalCost = cropType.getSeedPrice() * quantity;
         if (player.spendGold(totalCost)) {
-            player.getInventory().addItem(cropType.getDisplayName() + "种子", quantity);
-            player.addExperience(5);
-            notifyGameUpdate();
-            return true;
+            boolean added = inventory.addItem(seedName, quantity);
+            if (added) {
+                player.addExperience(5);
+                notifyGameUpdate();
+                return true;
+            } else {
+                player.addGold(totalCost);
+            }
         }
         return false;
     }

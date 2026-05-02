@@ -203,11 +203,20 @@ public class ShopPanel extends JPanel {
         buyBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
         buyBtn.setMaximumSize(new Dimension(160, 30));
         buyBtn.addActionListener(e -> {
+            int totalCost = type.getSeedPrice() * 1;
+            int playerGold = gameEngine.getPlayer() != null ? gameEngine.getPlayer().getGold() : 0;
+            
             if (gameEngine.buySeed(type, 1)) {
                 JOptionPane.showMessageDialog(this, "购买成功!", "提示", JOptionPane.INFORMATION_MESSAGE);
                 refresh();
             } else {
-                JOptionPane.showMessageDialog(this, "金币不足!", "错误", JOptionPane.WARNING_MESSAGE);
+                String errorMsg;
+                if (playerGold < totalCost) {
+                    errorMsg = "金币不足! 需要 " + totalCost + " 金币。";
+                } else {
+                    errorMsg = "背包已满! 请先清理背包空间。";
+                }
+                JOptionPane.showMessageDialog(this, errorMsg, "购买失败", JOptionPane.WARNING_MESSAGE);
             }
         });
         
@@ -216,11 +225,20 @@ public class ShopPanel extends JPanel {
         buy5Btn.setAlignmentX(Component.CENTER_ALIGNMENT);
         buy5Btn.setMaximumSize(new Dimension(160, 25));
         buy5Btn.addActionListener(e -> {
+            int totalCost = type.getSeedPrice() * 5;
+            int playerGold = gameEngine.getPlayer() != null ? gameEngine.getPlayer().getGold() : 0;
+            
             if (gameEngine.buySeed(type, 5)) {
                 JOptionPane.showMessageDialog(this, "购买成功!", "提示", JOptionPane.INFORMATION_MESSAGE);
                 refresh();
             } else {
-                JOptionPane.showMessageDialog(this, "金币不足!", "错误", JOptionPane.WARNING_MESSAGE);
+                String errorMsg;
+                if (playerGold < totalCost) {
+                    errorMsg = "金币不足! 需要 " + totalCost + " 金币。";
+                } else {
+                    errorMsg = "背包已满! 请先清理背包空间。";
+                }
+                JOptionPane.showMessageDialog(this, errorMsg, "购买失败", JOptionPane.WARNING_MESSAGE);
             }
         });
 
